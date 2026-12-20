@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='formstyle.css') }}">
+
+    <title>Answer if you dare...</title>
+</head>
+<body>
+    <h1>Answer if you dare...</h1>
+    <br>
+    <form action="{{ url_for('form') }}" method="POST">
+    <input type="text" name="code" placeholder="Enter secret code" required autofocus>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

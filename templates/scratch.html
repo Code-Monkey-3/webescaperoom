@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>well_i_guess_you_found_it.png</title>
+<style>
+  body {
+      margin: 0;
+      background: #161616;
+      color: #eee;
+      font-family: sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+  }
+
+  header {
+      background: #1f1f1f;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+
+  .icon {
+      display: inline-block;
+      width: 18px; height: 18px;
+      background: #d93025;
+      text-align: center;
+      font-size: 11px;
+      line-height: 18px;
+      margin-right: 8px;
+  }
+  .menu {
+      font-size: 12px;
+      color: #aaa;
+      margin-left: 26px; }
+  .btn {
+      background: #333;
+      color: #eee;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+  }
+  main {
+      flex: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+  }
+  .card {
+      position: absolute;
+      top: 30px; left: 56%;
+      width: 220px; background: #eef3fc;
+      color: #111;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+  }
+  summary {
+      color: #0b57d0;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 24px;
+  }
+  .note {
+      font-family: monospace;
+      font-size: 12px;
+      padding: 2px 4px;
+      border-right: 1px solid #999;
+      border-bottom: 1px solid #999;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div><span class="icon">▲</span>well_i_guess_you_found_it.png</div>
+      <div class="menu">File &nbsp; View &nbsp; Insert &nbsp; Tools &nbsp; Help</div>
+    </div>
+      <a class="btn" href="{{ url_for('static', filename='well_i_guess_you_found_it.png') }}" download>⬇ Download</a>
+  </header>
+
+  <main>
+    <div class="card">
+      <strong>Medley of Musings</strong><br>
+      <small style="color:#555">4:33 PM Oct 16</small>
+      <details>
+        <summary>Show more</summary>
+        <p style="margin:8px 0 0; line-height:1.4">ﾠﾠㅤㅤﾠﾠﾠㅤﾠﾠㅤㅤﾠﾠㅤﾠﾠﾠㅤㅤﾠㅤㅤㅤﾠﾠㅤﾠㅤㅤㅤﾠﾠﾠㅤㅤﾠﾠﾠﾠﾠﾠㅤﾠㅤㅤㅤﾠﾠﾠㅤㅤﾠﾠﾠﾠﾠﾠㅤﾠㅤㅤㅤﾠﾠﾠㅤㅤﾠﾠﾠㅤﾠﾠㅤㅤㅤﾠㅤﾠﾠﾠㅤㅤﾠㅤﾠㅤﾠﾠㅤㅤﾠﾠﾠﾠﾠﾠㅤㅤﾠﾠﾠﾠﾠﾠㅤㅤﾠﾠﾠﾠﾠﾠㅤﾠㅤㅤㅤㅤﾠㅤﾠﾠㅤﾠㅤㅤﾠﾠㅤㅤㅤﾠﾠﾠﾠㅤㅤﾠㅤㅤﾠㅤﾠㅤﾠㅤﾠﾠﾠﾠﾠﾠㅤㅤﾠﾠㅤㅤﾠㅤㅤㅤㅤﾠﾠﾠﾠㅤﾠㅤﾠﾠㅤﾠﾠﾠㅤㅤㅤﾠﾠㅤﾠㅤㅤㅤﾠㅤㅤﾠﾠㅤﾠﾠㅤㅤﾠﾠﾠﾠㅤㅤﾠﾠㅤﾠﾠㅤㅤㅤﾠﾠﾠㅤ</p>
+      </details>
+    </div>
+    <div class="note">keep looking</div>
+  </main>
+</body>
+</html>

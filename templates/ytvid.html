@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }} - @MedleyOfMusings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      color: #0f0f0f;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .logo span {
+      background: #f00;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .layout {
+      display: flex;
+      gap: 20px;
+      max-width: 1100px;
+    }
+
+    .main { flex: 1; }
+
+    .player {
+      position: relative;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      display: block;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    .bar {
+      display: flex;
+      gap: 3px;
+      height: 6px;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .seg {
+      background: rgba(255,255,255,0.3);
+      height: 100%;
+    }
+
+    .fill {
+      background: #f00;
+      height: 100%;
+      width: 0%;
+      pointer-events: none;
+    }
+
+    .channel-link {
+      display: inline-block;
+      font-weight: bold;
+      font-size: 14px;
+      color: #0f0f0f;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .channel-link:hover {
+      text-decoration: underline;
+    }
+
+    .desc {
+      background: #f2f2f2;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 6px;
+      list-style: none;
+    }
+
+    .btn {
+      background: #e0e0e0;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .transcript {
+      width: 320px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .t-row {
+      padding: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .t-row:hover { background: #f2f2f2; }
+
+    .time {
+      color: #065fd4;
+      background: #def1ff;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo"><span>&#9658;</span> YouTube</div>
+
+  <div class="layout">
+    <div class="main">
+      <div class="player">
+        <video id="vid" src="{{ url_for('static', filename=video_file) }}"></video>
+        <div class="controls">
+          <div id="chapTitle" style="font-size:12px; height:16px;"></div>
+          <div class="bar" id="bar"></div>
+          <button id="playBtn">&#9658;</button> <span id="clock">0:00</span>
+        </div>
+      </div>
+
+      <h2>{{ title }}</h2>
+      <a href="{{ url_for('testing') }}" class="channel-link">@MedleyOfMusings</a>
+
+      <div class="desc">
+        <div>{{ short_desc }}</div>
+        <details>
+          <summary>...more</summary>
+          <p>{{ full_desc }}</p>
+          <button class="btn" onclick="document.getElementById('trans').hidden = false">Show transcript</button>
+        </details>
+      </div>
+    </div>
+
+    <div class="transcript" id="trans" hidden>
+      <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:8px;">
+        <span>Transcript</span>
+        <button onclick="document.getElementById('trans').hidden = true">&#10005;</button>
+      </div>
+      {% for line in transcript %}
+        <div class="t-row" onclick="seek({{ line.time }})">
+          <span class="time">{{ line.label }}</span>{{ line.text }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <script>
+    const chapters = {{ chapters | tojson }};
+    const vid = document.getElementById('vid');
+    const bar = document.getElementById('bar');
+    let segs = [];
+
+    function seek(sec) { vid.currentTime = sec; vid.play(); }
+
+    vid.onloadedmetadata = () => {
+      chapters.forEach((c, i) => {
+        const end = chapters[i + 1] ? chapters[i + 1].start : vid.duration;
+        const div = document.createElement('div');
+        div.className = 'seg';
+        div.style.width = ((end - c.start) / vid.duration * 100) + '%';
+        div.innerHTML = '<div class="fill"></div>';
+        div.onmouseenter = () => document.getElementById('chapTitle').textContent = c.title;
+        bar.appendChild(div);
+        segs.push({ start: c.start, end, fill: div.firstChild });
+      });
+    };
+
+    bar.onclick = e => {
+      const rect = bar.getBoundingClientRect();
+      seek(((e.clientX - rect.left) / rect.width) * vid.duration);
+    };
+
+    document.getElementById('playBtn').onclick = () => vid.paused ? vid.play() : vid.pause();
+    vid.onplay = () => document.getElementById('playBtn').innerHTML = '&#10074;&#10074;';
+    vid.onpause = () => document.getElementById('playBtn').innerHTML = '&#9658;';
+
+    vid.ontimeupdate = () => {
+      const m = Math.floor(vid.currentTime / 60), s = String(Math.floor(vid.currentTime % 60)).padStart(2, '0');
+      document.getElementById('clock').textContent = `${m}:${s}`;
+      segs.forEach(s => {
+        const pct = vid.currentTime >= s.end ? 100 : vid.currentTime <= s.start ? 0 : (vid.currentTime - s.start) / (s.end - s.start) * 100;
+        s.fill.style.width = pct + '%';
+      });
+    };
+  </script>
+</body>
+</html>

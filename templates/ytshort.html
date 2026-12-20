@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Short</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      color: #0f0f0f;
+      background: #fff;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .logo span {
+      background: #f00;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    /* Main centered layout */
+    .layout {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    /* Vertical 9:16 video player */
+    .player {
+      position: relative;
+      width: 340px;
+      height: 604px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Bottom progress bar & controls */
+    .controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      color: #fff;
+      padding: 12px 10px 8px;
+      box-sizing: border-box;
+    }
+    .bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 3px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .fill {
+      background: #f00;
+      height: 100%;
+      width: 0%;
+      pointer-events: none;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .ctrl-row button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    /* Side info (title, channel, comment toggle) */
+    .side-info {
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+    }
+    .channel-link {
+      display: inline-block;
+      font-weight: bold;
+      font-size: 14px;
+      color: #0f0f0f;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .channel-link:hover {
+      text-decoration: underline;
+    }
+    .short-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .btn {
+      background: #f2f2f2;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 18px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      width: fit-content;
+    }
+    .btn:hover {
+      background: #e5e5e5;
+    }
+
+    /* Collapsible comments panel */
+    .comments-panel {
+      width: 300px;
+      height: 604px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 12px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .comments-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .pinned-comment {
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .pinned-badge {
+      font-size: 11px;
+      color: #606060;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+    .comment-author {
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo"><span>&#9658;</span> YouTube</div>
+
+  <div class="layout">
+    <!-- Vertical Video Player -->
+    <div class="player">
+      <!-- Replace 'my_short.mp4' with your actual filename in /static/ -->
+      <video id="vid" src="{{ url_for('static', filename='my_short.mp4') }}" loop></video>
+      <div class="controls">
+        <div class="bar" id="bar">
+          <div class="fill" id="fill"></div>
+        </div>
+        <div class="ctrl-row">
+          <button id="playBtn">&#9658;</button>
+          <span id="clock">0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-info">
+      <a href="{{ url_for('testing') }}" class="channel-link">@MedleyOfMusings</a>
+      <h2 class="short-title"></h2>
+      <button class="btn" id="toggleComments">Comments</button>
+    </div>
+
+    <div class="comments-panel" id="commentsPanel" hidden>
+      <div class="comments-header">
+        <span>Comments</span>
+        <button class="close-btn" id="closeComments">&#10005;</button>
+      </div>
+
+      <div class="pinned-comment">
+        <div class="pinned-badge">&#128204; Pinned by @MedleyOfMusings</div>
+        <div class="comment-author">@MedleyOfMusings</div>
+        <div><a href = "http://127.0.0.1:5000/form">http://127.0.0.1:5000/form</a></div>
+      </div>
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@acoustichearts</div>
+        <div>Wait I just came here for the indie covers what is happening 😭</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@hex_dump_henry</div>
+        <div>Okay pause at 0:14, did anyone else catch the glitch?</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@vinyl_and_tea</div>
+        <div>The tonal shift from soft acoustic guitar to THIS gave me whiplash</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@base64_enjoyer</div>
+        <div>Why do I feel like there's something hidden in the transcript of the older videos...</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@here_for_the_covers</div>
+        <div>Bro I barely passed algebra I'm not solving a cipher</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@zero_day_zoe</div>
+        <div>A CTF inside a covers channel is actually genius. See you guys on the leaderboard.</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@melody.mornings</div>
+        <div>Did we just get hijacked or am I joining a secret society</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@rot13_rookie</div>
+        <div>Hold on, check the pinned comment. And the description of the last cover.</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@just_vibing_idk</div>
+        <div>Checking the comments to see if someone smarter than me already figured it out 💀</div>
+      </div>
+
+      <br>
+      <div class="pinned-comment">
+        <div class="comment-author">@sleep_deprived_dev</div>
+        <div>This is the coolest side quest my algorithm has ever given me</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const vid = document.getElementById('vid');
+    const bar = document.getElementById('bar');
+    const fill = document.getElementById('fill');
+    const playBtn = document.getElementById('playBtn');
+    const clock = document.getElementById('clock');
+    const commentsPanel = document.getElementById('commentsPanel');
+
+    function togglePlay() {
+      vid.paused ? vid.play() : vid.pause();
+    }
+    playBtn.onclick = togglePlay;
+    vid.onclick = togglePlay;
+
+    vid.onplay = () => playBtn.innerHTML = '&#10074;&#10074;';
+    vid.onpause = () => playBtn.innerHTML = '&#9658;';
+
+    bar.onclick = e => {
+      const rect = bar.getBoundingClientRect();
+      vid.currentTime = ((e.clientX - rect.left) / rect.width) * vid.duration;
+    };
+
+    vid.ontimeupdate = () => {
+      if (!vid.duration) return;
+      const pct = (vid.currentTime / vid.duration) * 100;
+      fill.style.width = pct + '%';
+
+      const m = Math.floor(vid.currentTime / 60);
+      const s = String(Math.floor(vid.currentTime % 60)).padStart(2, '0');
+      clock.textContent = `${m}:${s}`;
+    };
+
+    document.getElementById('toggleComments').onclick = () => {
+      commentsPanel.hidden = !commentsPanel.hidden;
+    };
+    document.getElementById('closeComments').onclick = () => {
+      commentsPanel.hidden = true;
+    };
+  </script>
+</body>
+</html>

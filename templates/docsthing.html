@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    font: 14px Arial, sans-serif;
+    background: #f9fbfd;
+    color: #1f1f1f;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header, main, .row, nav, .tab {
+    display: flex;
+    align-items: center;
+  }
+
+  header {
+    justify-content: space-between;
+    padding: 10px 18px;
+  }
+
+  .row, nav {
+    gap: 12px;
+  }
+
+  .logo {
+    background: #4285f4;
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 30px;
+  }
+
+  .pill {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+
+  .req {
+    border: 1px solid #747775;
+    color: #0b57d0;
+  }
+  .share {
+    background: #c2e7ff;
+    color: #001d35;
+  }
+  main {
+    flex: 1;
+    align-items: stretch;
+    padding-top: 8px;
+  }
+  aside {
+    width: 240px;
+    padding: 8px 16px;
+    color: #444746;
+  }
+
+  .tab {
+    justify-content: space-between;
+    background: #d3e3fd;
+    color: #041e49;
+    padding: 12px 16px;
+    border-radius: 22px;
+    margin: 16px 0;
+    font-weight: bold;
+  }
+
+  .page {
+    flex: 1;
+    max-width: 816px;
+    background: #fff;
+    border: 1px solid #e1e3e1;
+    margin: 0 auto;
+  }
+
+  .file-wrap {
+    position: relative;
+    cursor: pointer;
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 22px;
+    left: 0;
+    background: #fff;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    width: 170px;
+    padding: 6px 0;
+    z-index: 10;
+  }
+
+  .menu div {
+    padding: 8px 16px;
+    color: #9aa0a6;
+    cursor: default;
+  }
+  .menu a {
+    display: block;
+    padding: 8px 16px;
+    color: #1f1f1f;
+    text-decoration: none;
+  }
+  .menu a:hover {
+    background: #f1f3f4;
+  }
+</style>
+  <title>part1</title>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <div class="logo">≡</div>
+      <div>
+        <div class="row"><span style="font-size:18px">part1</span><span>☆ &nbsp;ⓘ &nbsp;☁</span></div>
+        <nav>
+          <div class="file-wrap" onclick="m.style.display = m.style.display === 'block' ? 'none' : 'block'">
+            <span>File</span>
+            <div class="menu" id="m" onclick="event.stopPropagation()">
+              <div>New</div>
+              <div>Make a copy</div>
+              <a href="{{ url_for('static', filename='part1.docx') }}" download>Download</a>
+              <div>Details</div>
+            </div>
+          </div>
+          <span>Edit</span><span>View</span><span>Tools</span><span>Help</span>
+        </nav>
+      </div>
+    </div>
+    <div class="row">
+      <div class="pill req">Request edit access</div>
+      <div class="pill share">🌐 Share &nbsp;|&nbsp; ▾</div>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <b>Document tabs</b>
+      <div class="tab"><span>Tab 1</span><span>⋮</span></div>
+    </aside>
+    <div class="page"></div>
+  </main>
+
+  <script>
+    document.addEventListener('click', e => { if (!e.target.closest('.file-wrap')) m.style.display = 'none'; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='formstyle.css') }}">
+
+  <title>Result</title>
+</head>
+<body>
+  {% if correct %}
+    <h2>Congrats, you got it!</h2>
+    <p>You made {{ attempts }} {{ 'attempt' if attempts == 1 else 'attempts' }}.</p>
+  {% else %}
+    <h2>Sorry, you were incorrect.</h2>
+    <p>You have made {{ attempts }} {{ 'attempt' if attempts == 1 else 'attempts' }}.</p>
+  {% endif %}
+
+  <a href="{{ url_for('form') }}">Back to submission screen</a>
+</body>
+</html>
